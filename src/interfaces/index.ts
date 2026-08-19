@@ -34,6 +34,8 @@ export type LocationInput = Omit<Location, "id">;
 export const TIME_SLOTS = ["Manhã", "Tarde", "Noite"] as const;
 export type TimeSlot = (typeof TIME_SLOTS)[number];
 
+export type EventStatus = "voting" | "closed";
+
 export interface EventEntity {
   id: string;
   name: string;
@@ -41,6 +43,9 @@ export interface EventEntity {
   dateOptions: string[];
   timeSlots: TimeSlot[];
   createdAt: string;
+  status: EventStatus;
+  confirmedDate: string | null;
+  confirmedTime: TimeSlot | null;
 }
 
 export interface Vote {
@@ -48,6 +53,16 @@ export interface Vote {
   eventId: string;
   participantName: string;
   slots: string[];
+  createdAt: string;
+}
+
+export type RsvpStatus = "vou" | "nao-vou" | "indeciso";
+
+export interface Rsvp {
+  id: string;
+  eventId: string;
+  participantName: string;
+  status: RsvpStatus;
   createdAt: string;
 }
 

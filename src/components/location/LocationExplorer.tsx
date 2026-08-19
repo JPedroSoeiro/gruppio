@@ -17,7 +17,7 @@ import {
   getLocations,
   updateLocation,
 } from "@/services/locationsService";
-import { createEvent } from "@/services/eventsService";
+import { createEvent, markEventCreator } from "@/services/eventsService";
 import type { Category, FilterState, Location, LocationInput } from "@/interfaces";
 
 const DEFAULT_FILTERS: FilterState = {
@@ -115,6 +115,7 @@ export default function LocationExplorer({
     dateOptions: string[];
   }) {
     const event = createEvent(input);
+    markEventCreator(event.id);
     setEventModal({ open: false, location: null });
     router.push(`/event/${event.id}`);
   }

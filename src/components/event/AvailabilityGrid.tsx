@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/cn";
 import { formatDateLong } from "@/lib/formatters";
+import { vibrate } from "@/lib/haptics";
 import { heatmapClass } from "@/lib/heatmap";
 import { slotKey } from "@/lib/tally";
 import type { EventEntity, SlotTally } from "@/interfaces";
@@ -60,7 +61,10 @@ export default function AvailabilityGrid({
                     <button
                       type="button"
                       disabled={!editable}
-                      onClick={() => onToggleSlot(key)}
+                      onClick={() => {
+                        vibrate();
+                        onToggleSlot(key);
+                      }}
                       title={tally?.voters.join(", ") || "Ninguém marcou ainda"}
                       className={cn(
                         "flex h-12 w-full min-w-14 flex-col items-center justify-center rounded-lg text-xs font-semibold transition-all duration-150",
