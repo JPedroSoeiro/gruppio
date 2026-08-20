@@ -82,3 +82,33 @@ export interface SlotTally {
   count: number;
   voters: string[];
 }
+
+export type PaymentStatus = "pendente" | "pago";
+export type PaymentPhase = "entrada" | "saldo";
+
+export interface ParticipantQuota {
+  id: string;
+  eventId: string;
+  participantName: string;
+  isCustom: boolean;
+  customTotalAmount: number | null;
+  totalAmount: number;
+  entradaAmount: number;
+  saldoAmount: number;
+  entradaStatus: PaymentStatus;
+  saldoStatus: PaymentStatus;
+}
+
+export interface PaymentSummary {
+  totalCost: number;
+  entradaTotal: number;
+  saldoTotal: number;
+  entradaArrecadada: number;
+  saldoArrecadada: number;
+  entradaPercent: number;
+  saldoPercent: number;
+  participantsCount: number;
+  pendentesEntrada: number;
+  pendentesSaldo: number;
+  customOverBudget: boolean;
+}

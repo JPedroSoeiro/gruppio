@@ -6,6 +6,7 @@ import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Button from "@/components/common/Button";
 import Rating from "@/components/common/Rating";
+import Accordion from "@/components/common/Accordion";
 import ToastStack, { type ToastItem } from "@/components/common/Toast";
 import AvailabilityGrid from "@/components/event/AvailabilityGrid";
 import QuickActions from "@/components/event/QuickActions";
@@ -13,6 +14,7 @@ import BestDateBanner from "@/components/event/BestDateBanner";
 import VoteForm from "@/components/event/VoteForm";
 import RsvpList from "@/components/event/RsvpList";
 import ExportButtons from "@/components/event/ExportButtons";
+import PaymentBreakdown from "@/components/location/PaymentBreakdown";
 import {
   EVENTS_STORAGE_KEY,
   closeEventForRsvp,
@@ -207,6 +209,9 @@ export default function EventPageClient({ eventId }: { eventId: string }) {
   }
 
   const isClosed = event.status === "closed";
+  const confirmedNames = isClosed
+    ? rsvps.filter((r) => r.status === "vou").map((r) => r.participantName)
+    : votes.map((v) => v.participantName);
 
   return (
     <div className="flex min-h-screen flex-1 flex-col bg-zinc-50">
@@ -218,7 +223,7 @@ export default function EventPageClient({ eventId }: { eventId: string }) {
       />
       <Header variant="event" />
 
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 py-6">
+      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-5 px-4 pt-6 pb-24">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold text-purple-900">{event.name}</h1>
@@ -364,6 +369,20 @@ export default function EventPageClient({ eventId }: { eventId: string }) {
             />
           </div>
         )}
+
+        <Accordion
+          title="Financeiro & Reserva"
+          icon="💰"
+          subtitle="divisão de custos e Pix"
+          defaultOpen={isClosed}
+        >
+          <PaymentBreakdown
+            eventId={event.id}
+            confirmedNames={confirmedNames}
+            defaultTotalCost={location?.pricePerNight}
+            merchantCity={location?.city}
+          />
+        </Accordion>
       </div>
     </div>
   );

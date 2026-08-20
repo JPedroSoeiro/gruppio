@@ -128,7 +128,7 @@ export default function LocationExplorer({
         onCreateEvent={() => setEventModal({ open: true, location: null })}
       />
 
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-6 px-3 py-5 sm:px-4 lg:px-6">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 gap-6 px-3 pt-5 pb-20 sm:px-4 lg:px-6">
         <aside className="hidden w-56 shrink-0 lg:block">
           <div className="sticky top-20">
             <LeftSidebar
